@@ -55,3 +55,13 @@
   // initial state
   apply('all');
 })();
+
+// ---- Image slot preview ----
+// Add ?slots to any page URL (e.g. tsumkhan.github.io/?slots) to show the
+// grey placeholder boxes for images you haven't uploaded yet, with the
+// exact filename each one expects. Without ?slots, missing images are hidden.
+(function () {
+  if (/[?&]slots\b/.test(window.location.search)) {
+    document.documentElement.classList.add('show-slots');
+  }
+})();

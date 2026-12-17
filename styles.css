@@ -258,3 +258,76 @@ figcaption{ color:var(--ink-3); font-size:0.82rem; line-height:1.45; margin-top:
 @media(max-width:520px){
   .now__media--pair, .beyond__media--pair{ grid-template-columns:1fr; }
 }
+
+/* ============================================================
+   MISSING IMAGES
+   If an image file isn't in images/ yet, hide its whole box so
+   the live site never shows empty grey placeholders.
+   To SEE every empty slot (handy while uploading photos), open
+   any page with ?slots at the end, e.g. tsumkhan.github.io/?slots
+   ============================================================ */
+.media:has(img.is-missing){ display:none; }
+html.show-slots .media:has(img.is-missing){ display:block; }
+/* hero: if there's no portrait yet, let the text use the full width */
+.hero__grid:has(.hero__portrait img.is-missing){ grid-template-columns:1fr; }
+html.show-slots .hero__grid:has(.hero__portrait img.is-missing){ grid-template-columns:1.5fr 1fr; }
+/* links still set to "#" (no real URL yet) stay hidden until you add one */
+a[href="#"]{ display:none; }
+
+/* ============================================================
+   WORKBENCH PAGE (workbench.html)
+   ============================================================ */
+.pagehead__stamp{ font-family:var(--font-mono); font-size:0.8rem; color:var(--ink-3); margin:0 0 0.8rem; }
+
+/* --- Part 1: current items --- */
+.bench-list{ display:grid; gap:1.4rem; grid-template-columns:1fr; }
+@media(min-width:800px){ .bench-list{ grid-template-columns:1fr 1fr; } }
+.bench{
+  background:var(--paper); border:1px solid var(--line); border-radius:12px;
+  padding:1.4rem 1.5rem;
+}
+.bench--lead{ grid-column:1 / -1; padding:1.8rem 2rem; }   /* first item spans full width */
+.bench__head{ display:flex; flex-direction:column; align-items:flex-start; gap:0.5rem; margin-bottom:0.6rem; }
+.bench__title{ font-size:1.2rem; margin:0; }
+.bench--lead .bench__title{ font-size:clamp(1.5rem,3vw,1.9rem); }
+.bench__text{ color:var(--ink-2); margin:0 0 1rem; max-width:62ch; }
+.bench__media{ display:grid; gap:0.75rem; grid-template-columns:1fr; }
+@media(min-width:600px){ .bench--lead .bench__media{ grid-template-columns:repeat(3,1fr); } }
+.bench__link{ margin:0.8rem 0 0; font-size:0.92rem; }
+
+/* status labels: green dot = in progress, outline = ongoing, grey = done */
+.status{
+  display:inline-flex; align-items:center; gap:0.4rem;
+  font-family:var(--font-mono); font-size:0.74rem;
+  padding:0.16rem 0.55rem; border-radius:20px; border:1px solid var(--line); color:var(--ink-2);
+}
+.status::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--ink-3); }
+.status--live{ border-color:var(--accent); color:var(--accent-ink); }
+.status--live::before{ background:var(--accent); }
+.status--ongoing::before{ background:transparent; border:1.5px solid var(--accent); }
+
+/* --- Part 2: bench log --- */
+.log__heading{ font-size:clamp(1.4rem,3vw,1.9rem); margin:0 0 0.4rem; }
+.log__intro{ color:var(--ink-2); margin:0 0 2.2rem; }
+.log__year{
+  display:grid; grid-template-columns:1fr; gap:0.6rem;
+  padding:1.4rem 0; border-top:1px solid var(--line);
+}
+@media(min-width:720px){ .log__year{ grid-template-columns:140px 1fr; gap:2rem; } }
+.log__label{
+  font-family:var(--font-mono); font-weight:500; font-size:0.95rem; color:var(--accent-ink);
+  margin:0; align-self:start;
+}
+@media(min-width:720px){ .log__label{ position:sticky; top:76px; } } /* year stays visible while you scroll */
+.log__label span{ color:var(--ink-3); font-size:0.82rem; }
+.log__list{ list-style:none; margin:0; padding:0; display:grid; gap:1.4rem; }
+.log__entry{ display:grid; grid-template-columns:1fr; gap:0.8rem; align-items:start; }
+@media(min-width:600px){ .log__entry:has(.log__thumb){ grid-template-columns:1fr 200px; } }
+@media(min-width:600px){ html:not(.show-slots) .log__entry:has(.log__thumb img.is-missing){ grid-template-columns:1fr; } }
+.log__body h4{ font-family:var(--font-display); font-size:1.05rem; margin:0 0 0.3rem; }
+.log__body p{ color:var(--ink-2); font-size:0.95rem; margin:0; max-width:62ch; }
+.log__when{ font-family:var(--font-mono); font-weight:400; font-size:0.78rem; color:var(--ink-3); margin-left:0.4rem; }
+.log__links{ margin-top:0.5rem !important; font-size:0.9rem; }
+
+/* nav has 6 links now; tighten spacing on mid-size screens */
+@media(min-width:761px) and (max-width:960px){ .top__nav{ gap:0.9rem; } .top__nav a{ font-size:0.88rem; } }
