@@ -18,9 +18,9 @@
     <nav class="top__nav" aria-label="Primary">
       <a href="index.html">Overview</a>
       <a href="workbench.html">Workbench</a>
+      <a href="about.html" class="is-current">About</a>
       <a href="projects.html">Projects</a>
       <a href="experience.html">Experience</a>
-      <a href="about.html" class="is-current">About</a>
       <a href="contact.html">Contact</a>
     </nav>
     <a href="cv.pdf" class="btn btn--sm" download>CV</a>
@@ -113,6 +113,41 @@
       </div>
     </article>
 
+  </div>
+</section>
+
+<!-- ======================= OUTSIDE THE LAB (hobbies) =======================
+     A small closing section.
+     1. Write your hobbies in the <p> below, in your own words.
+     2. Video: save your clip as images/music.mp4 (exact name, lowercase).
+        - Keep it short (under a minute) and under ~20 MB. GitHub won't
+          take files over 100 MB, and big videos load slowly.
+        - Phone videos are often .mov: convert to .mp4 first, or tell
+          Claude and the code gets changed.
+        - Until the file is uploaded, the video box stays hidden.
+     3. The box shows the clip's first frame until someone presses play.
+        (The "#t=0.1" after the filename is what makes that frame show; keep it.)
+     4. Change the caption under the video to describe the clip.
+     Prefer YouTube? Upload the clip there (it can be unlisted) and ask
+     Claude to swap this for a YouTube embed.
+     ======================================================================== -->
+<section class="section hobbies">
+  <div class="wrap hobbies__inner">
+    <div class="hobbies__text">
+      <h2 class="hobbies__title">Outside the lab</h2>
+      <!-- REPLACE this sentence with your own -->
+      <p>When I'm not at the bench, I play the sitar and the flute.</p>
+    </div>
+    <figure class="media hobbies__media">
+      <div class="media__frame media__frame--wide hobbies__frame">
+        <!-- To show a cover photo before it plays, add  poster="images/music-cover.jpg"  inside the <video> tag -->
+        <video controls preload="metadata" playsinline>
+          <source src="images/music.mp4#t=0.1" type="video/mp4" onerror="this.parentNode.classList.add('is-missing')">
+        </video>
+        <span class="media__ph">images/music.mp4</span>
+      </div>
+      <figcaption>Me playing the sitar</figcaption>
+    </figure>
   </div>
 </section>
 

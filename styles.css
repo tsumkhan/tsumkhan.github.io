@@ -339,3 +339,26 @@ a[href="#"]{ display:none; }
    ============================================================ */
 .tl__desc{ color:var(--ink-2); margin:0 0 0.8rem; max-width:64ch; }
 .tl__media{ margin-top:1rem; max-width:520px; }
+
+/* ============================================================
+   OUTSIDE THE LAB / HOBBIES (about.html, last section)
+   Small closing section: a few lines of text + one video clip.
+   ============================================================ */
+.hobbies__inner{ display:grid; grid-template-columns:1fr; gap:1.4rem; align-items:center; }
+@media(min-width:760px){ .hobbies__inner{ grid-template-columns:1fr 1fr; gap:2.5rem; } }
+.hobbies__title{ font-size:1.25rem; margin:0 0 0.6rem; }
+.hobbies__text p{ color:var(--ink-2); margin:0; max-width:52ch; }
+.hobbies__media{ max-width:480px; }
+.hobbies__frame video{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:contain; display:block; background:#000; /* contain = never crops a vertical phone video */
+}
+/* hide the video box until images/music.mp4 exists (same idea as missing images) */
+.media:has(video.is-missing){ display:none; }
+html.show-slots .media:has(video.is-missing){ display:block; }
+html.show-slots video.is-missing{ display:none; }
+/* if there's no video yet, let the text take the full width */
+.hobbies__inner:has(video.is-missing){ grid-template-columns:1fr; }
+html.show-slots .hobbies__inner:has(video.is-missing){ grid-template-columns:1fr 1fr; }
+/* once the video exists, hide the filename label that sits behind it */
+.hobbies__frame video:not(.is-missing) ~ .media__ph{ display:none; }
