@@ -331,3 +331,11 @@ a[href="#"]{ display:none; }
 
 /* nav has 6 links now; tighten spacing on mid-size screens */
 @media(min-width:761px) and (max-width:960px){ .top__nav{ gap:0.9rem; } .top__nav a{ font-size:0.88rem; } }
+
+/* ============================================================
+   TIMELINE EXTRAS (experience.html)
+   .tl__desc  = a paragraph of description inside a job entry
+   .tl__media = a photo inside a job entry (used on the Engro internship)
+   ============================================================ */
+.tl__desc{ color:var(--ink-2); margin:0 0 0.8rem; max-width:64ch; }
+.tl__media{ margin-top:1rem; max-width:520px; }
