@@ -71,6 +71,18 @@
     <article class="now__card">
       <h3>Coming full circle in Intro to ECE</h3>
       <p>I co-teach Introduction to ECE (<span class="mono">EE/CE 100L</span>) alongside the same professor who taught <em>me</em> this course in 2020 — now on the other side of the bench.</p>
+      <div class="now__media">
+        <figure class="media">
+          <div class="media__frame media__frame--wide">
+            <!-- Looping, silent clip (plays like a GIF). File: images/iece-pcb-milling.mp4 -->
+            <video class="loop" autoplay muted loop playsinline preload="metadata" aria-label="A PCB being milled">
+              <source src="images/iece-pcb-milling.mp4" type="video/mp4" onerror="this.parentNode.classList.add('is-missing')">
+            </video>
+            <span class="media__ph">images/iece-pcb-milling.mp4</span>
+          </div>
+          <figcaption>Milling a PCB for Intro to ECE</figcaption>
+        </figure>
+      </div>
     </article>
 
     <article class="now__card">
@@ -129,6 +141,15 @@
           <li>Led a ~1&nbsp;MW solar installation: vendor coordination, site selection, feasibility, and integration.</li>
           <li>Assessed ~90%-efficient PCB stator motors for the local pump market (with ECM, USA); hands-on testing across 20+ pumps.</li>
         </ul>
+        <!-- More photos: each one opens full size when clicked.
+             Add one: copy a line, put the full photo in images/ and a small copy
+             (about 640px wide) in images/thumbs/ with the same name. -->
+        <div class="gallery">
+          <a class="gallery__item" href="images/hoh-pump-rig.jpg" data-caption="Pump test setup"><img src="images/thumbs/hoh-pump-rig.jpg" alt="Pump test setup" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+          <a class="gallery__item" href="images/hoh-pump-curves.jpg" data-caption="Reading the pump performance curves"><img src="images/thumbs/hoh-pump-curves.jpg" alt="Reading the pump performance curves" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+          <a class="gallery__item" href="images/hoh-pump-calcs.jpg" data-caption="Working out efficiency and torque from the test measurements"><img src="images/thumbs/hoh-pump-calcs.jpg" alt="Working out efficiency and torque from the test measurements" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+        </div>
+
       </div>
     </div>
 
@@ -163,11 +184,20 @@
 
         <figure class="media tl__media">
           <div class="media__frame media__frame--wide">
-            <img src="images/engro-plant.jpg" alt="At Engro Powergen Thar coal power plant" onerror="this.classList.add('is-missing')">
+            <img src="images/engro-plant.jpg" style="object-position:center 30%" alt="Engro Powergen Thar coal power plant at dusk" onerror="this.classList.add('is-missing')">
             <span class="media__ph">images/engro-plant.jpg</span>
           </div>
-          <figcaption>Engro Powergen Thar, Tharparkar</figcaption>
+          <figcaption>Engro Powergen Thar at dusk</figcaption>
         </figure>
+        <!-- More photos: each one opens full size when clicked.
+             Add one: copy a line, put the full photo in images/ and a small copy
+             (about 640px wide) in images/thumbs/ with the same name. -->
+        <div class="gallery">
+          <a class="gallery__item" href="images/engro-ppe.jpg" data-caption="Suited up for the plant floor"><img src="images/thumbs/engro-ppe.jpg" alt="Suited up for the plant floor" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+          <a class="gallery__item" href="images/engro-team.jpg" data-caption="With the group at Thar"><img src="images/thumbs/engro-team.jpg" alt="With the group at Thar" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+          <a class="gallery__item" href="images/engro-lobby.jpg" data-caption="Inside the plant&#39;s main building"><img src="images/thumbs/engro-lobby.jpg" alt="Inside the plant&#39;s main building" loading="lazy" onerror="this.classList.add('is-missing')"></a>
+        </div>
+
       </div>
     </div>
 

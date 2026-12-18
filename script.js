@@ -65,3 +65,75 @@
     document.documentElement.classList.add('show-slots');
   }
 })();
+
+// ---- Photo viewer (lightbox) ----
+// Any link with class "gallery__item" opens its photo (or .mp4 video) full size
+// in an overlay instead of leaving the page. Arrow keys / buttons move between
+// photos in the same gallery; Esc or a click outside closes it.
+// Without JavaScript the links still work: they just open the photo directly.
+(function () {
+  var items = document.querySelectorAll('.gallery__item');
+  if (!items.length || typeof HTMLDialogElement === 'undefined') return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.setAttribute('aria-label', 'Photo viewer');
+  dlg.innerHTML =
+    '<figure class="lightbox__fig"><div class="lightbox__media"></div>' +
+    '<figcaption class="lightbox__cap"></figcaption></figure>' +
+    '<button class="lightbox__btn lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
+    '<button class="lightbox__btn lightbox__next" aria-label="Next photo">&#8250;</button>' +
+    '<button class="lightbox__btn lightbox__close" aria-label="Close">&#10005;</button>';
+  document.body.appendChild(dlg);
+
+  var box = dlg.querySelector('.lightbox__media');
+  var cap = dlg.querySelector('.lightbox__cap');
+  var prev = dlg.querySelector('.lightbox__prev');
+  var next = dlg.querySelector('.lightbox__next');
+  var group = [], index = 0;
+
+  function visible(list) {
+    // skip photos that haven't been uploaded yet
+    return Array.prototype.filter.call(list, function (a) {
+      var im = a.querySelector('img');
+      return !(im && im.classList.contains('is-missing'));
+    });
+  }
+
+  function show(i) {
+    index = (i + group.length) % group.length;
+    var a = group[index];
+    var href = a.getAttribute('href');
+    box.innerHTML = '';
+    var el;
+    if (/\.mp4$/i.test(href)) {
+      el = document.createElement('video');
+      el.src = href; el.controls = true; el.autoplay = true; el.loop = true; el.playsInline = true;
+    } else {
+      el = document.createElement('img');
+      el.src = href; el.alt = a.getAttribute('data-caption') || '';
+    }
+    box.appendChild(el);
+    cap.innerHTML = a.getAttribute('data-caption') || '';
+    prev.hidden = next.hidden = group.length < 2;
+  }
+
+  Array.prototype.forEach.call(items, function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      group = visible(a.closest('.gallery').querySelectorAll('.gallery__item'));
+      show(group.indexOf(a));
+      dlg.showModal();
+    });
+  });
+
+  prev.addEventListener('click', function () { show(index - 1); });
+  next.addEventListener('click', function () { show(index + 1); });
+  dlg.querySelector('.lightbox__close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // click outside
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+  dlg.addEventListener('close', function () { box.innerHTML = ''; });   // stops any video
+})();

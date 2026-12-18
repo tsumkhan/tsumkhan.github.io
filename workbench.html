@@ -161,6 +161,29 @@
       </div>
     </article>
 
+    <!-- ---------- CURRENT ITEM: Intro to ECE ---------- -->
+    <article class="bench">
+      <div class="bench__head">
+        <span class="status status--ongoing">Ongoing</span>
+        <h2 class="bench__title">Intro to ECE</h2>
+      </div>
+      <p class="bench__text">
+        Co-teaching <span class="mono">EE/CE 100L</span> with the professor who taught me
+        the same course in 2020. Below: milling a PCB for the class.
+      </p>
+      <div class="bench__media bench__media--one">
+        <figure class="media">
+          <div class="media__frame media__frame--wide">
+            <!-- Looping, silent clip (plays like a GIF) -->
+            <video class="loop" autoplay muted loop playsinline preload="metadata" aria-label="A PCB being milled">
+              <source src="images/iece-pcb-milling.mp4" type="video/mp4" onerror="this.parentNode.classList.add('is-missing')">
+            </video>
+            <span class="media__ph">images/iece-pcb-milling.mp4</span>
+          </div>
+        </figure>
+      </div>
+    </article>
+
     <!-- ---------- TEMPLATE: copy this to add a new current item ----------
     <article class="bench">
       <div class="bench__head">
@@ -238,6 +261,19 @@
     <section class="log__year">
       <h3 class="log__label">Undergrad<br><span>2020–24</span></h3>
       <ol class="log__list">
+        <li class="log__entry">
+          <div class="log__body">
+            <!-- TODO (Sumaira): add a line on what went wrong and what you learned -->
+            <h4>A cycloconverter that didn&#39;t work</h4>
+            <p>Eight MOSFETs, hand-labelled N1 to N4 and P1 to P4, on a breadboard. It didn&#39;t work. Not every build does.</p>
+          </div>
+          <figure class="media log__thumb">
+            <div class="media__frame media__frame--wide">
+              <img src="images/cycloconverter.jpg" alt="Breadboard with eight labelled MOSFETs" onerror="this.classList.add('is-missing')">
+              <span class="media__ph">images/cycloconverter.jpg</span>
+            </div>
+          </figure>
+        </li>
         <li class="log__entry">
           <div class="log__body">
             <h4>Jumping ring</h4>
